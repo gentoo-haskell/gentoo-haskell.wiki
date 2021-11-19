@@ -14,7 +14,7 @@ For general help and bug reports, you can contact us at `libera.chat` in the `#g
 
 ## How do I contribute?
 
-First, `fork the GitHub repo`[https://github.com/gentoo-haskell/gentoo-haskell/fork]. **Do not use the repo installed from layman or eselect-repository!** It is a fork of the main `::haskell` repo and cannot be used for pull requests.
+First, [fork the GitHub repo](https://github.com/gentoo-haskell/gentoo-haskell/fork). **Do not use the repo installed from layman or eselect-repository!** It is a fork of the main `::haskell` repo and cannot be used for pull requests.
 
 Contributing requires knowledge of both `cabal` and `ebuild` files. Portage does not support `cabal` files, so they must be converted to `ebuild` files before being included in the repository. There is a util, [`app-portage/hackport`](https://github.com/gentoo-haskell/hackport) that automates this to some degree, but it still requires some manual review to create high-quality packages. Please read the following links to get some preliminary knowledge before submitting a PR:
 
