@@ -14,7 +14,7 @@ For general help and bug reports, you can contact us at `libera.chat` in the `#g
 
 ## How do I contribute?
 
-Contributing requires knowledge of both `cabal` and `ebuild` files. There is a util, [`app-portage/hackport`](https://github.com/gentoo-haskell/hackport) that automates this to some degree, but it still requires some manual review to create high-quality packages. Please read the following links to get some preliminary knowledge before submitting a PR:
+Contributing requires knowledge of both `cabal` and `ebuild` files. Portage does not support `cabal` files, so they must be converted to `ebuild` files before being included in the repository. There is a util, [`app-portage/hackport`](https://github.com/gentoo-haskell/hackport) that automates this to some degree, but it still requires some manual review to create high-quality packages. Please read the following links to get some preliminary knowledge before submitting a PR:
 
 * [Contributing HOWTO](https://github.com/gentoo-haskell/gentoo-haskell/blob/master/projects/doc/HOWTO-contribute.rst)
 * [Ebuild hacking tips](https://github.com/gentoo-haskell/gentoo-haskell/blob/master/projects/doc/hacking-tips.rst)
