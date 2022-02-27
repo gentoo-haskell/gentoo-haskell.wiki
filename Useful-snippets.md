@@ -1,5 +1,5 @@
 ## Use upstream `cabal` revision from Hackage
-```
+```bash
 HACKAGE_REV="3" # Change this to the latest revision number
 SRC_URI="https://hackage.haskell.org/package/${P}/${P}.tar.gz
 	https://hackage.haskell.org/package/${P}/revision/${HACKAGE_REV}.cabal -> ${PF}.cabal"
@@ -19,7 +19,7 @@ src_prepare() {
 ```
 
 ### Variant that uses `${MY_P}`
-```
+```bash
 HACKAGE_REV="2" # Change this to the latest revision number
 SRC_URI="https://hackage.haskell.org/package/${MY_P}/${MY_P}.tar.gz
 	https://hackage.haskell.org/package/${MY_P}/revision/${HACKAGE_REV}.cabal -> ${PF}.cabal"
