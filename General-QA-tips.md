@@ -63,6 +63,33 @@ Make sure a package does not try to downgrade any other packages when you try bu
 
 ---
 
+### Upstream tests
+
+Upstream tests are important to check for consistency in the Gentoo ecosystem. When possible, run these tests before committing. You can enable tests for the entire `gentoo-haskell` repository:
+
+- `/etc/portage/env/test`
+  ```
+  FEATURES="${FEATURES} test"
+  ```
+- `/etc/portage/package.env/haskell`
+  ```
+  */*::haskell test
+  ```
+- `/etc/portage/package.use/haskell`
+  ```
+  */*::haskell test
+  ```
+
+If you have a hard time getting tests to build or there are issues such as tests trying to make network calls, you can disable them for a package by removing `test-suite` from `CABAL_FEATURES` and adding `RESTRICT="test"`:
+
+```bash
+CABAL_FEATURES="lib profile haddock hoogle hscolour" # test-suite
+inherit haskell-cabal
+RESTRICT="test" # Add a comment explaining why the test is disabled
+```
+
+---
+
 ### Latest version fails to build
 
 If the latest version of a package fails, there is the option to [patch it](https://devmanual.gentoo.org/ebuild-writing/misc-files/patches/index.html). It is often a good idea to submit a PR to upstream and then use the [Github generated patch](https://stackoverflow.com/a/6188624).
