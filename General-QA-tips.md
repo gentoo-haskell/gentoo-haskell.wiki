@@ -3,9 +3,9 @@ See https://devmanual.gentoo.org/ebuild-maintenance/git
 There is an example PR you can reference:
 https://github.com/hololeap/gentoo-haskell/pull/1
 
-Assume you are looking to bump `dev-haskell/hmatrix`:
-
 ---
+
+_Assume you are looking to bump `dev-haskell/hmatrix`:_
 
 ### Repoman
 
