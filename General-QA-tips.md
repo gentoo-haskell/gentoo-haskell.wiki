@@ -88,6 +88,25 @@ inherit haskell-cabal
 RESTRICT="test" # Add a comment explaining why the test is disabled
 ```
 
+If the tests seem to work in general but are causing issues specific to your system (extra sandboxing, limited RAM, etc), you can disable them just on your system:
+
+- `/etc/portage/env/notest`
+  ```
+  FEATURES="${FEATURES} -test"
+  ```
+- `/etc/portage/package.env/haskell`
+  ```
+  # These tests eat up all my RAM!
+  dev-haskell/somepkg notest
+  ```
+- `/etc/portage/package.use/haskell`
+  ```
+  # These tests eat up all my RAM!
+  dev-haskell/somepkg -test
+  ```
+
+(Note that `package.env` needs to use `notest` whereas `package.use` uses `-test`)
+
 ---
 
 ### Latest version fails to build
