@@ -1,3 +1,8 @@
+_Note:_ These snippets dealing with Hackage revisions will soon be automatically added to ebuilds by `hackport`. In the meantime, you can make your ebuilds forward-compatible by:
+
+1. Placing `CABAL_HACKAGE_REVISION` _above_ `inherit haskell-cabal`
+2. Changing `MY_P`, `MY_PN`, etc. to `CABAL_P`, `CABAL_PN`, etc. and place them _above_ `inherit haskell-cabal`.
+
 ## Use upstream `cabal` revision from Hackage
 ```bash
 CABAL_HACKAGE_REVISION="3" # Change this to the latest revision number
@@ -18,7 +23,8 @@ src_prepare() {
 }
 ```
 
-### Variant that uses `${MY_P}`
+### Variant that uses `${CABAL_P}` (formerly `${MY_P}`)
+
 ```bash
 CABAL_HACKAGE_REVISION="2" # Change this to the latest revision number
 SRC_URI="https://hackage.haskell.org/package/${CABAL_P}/${CABAL_P}.tar.gz
