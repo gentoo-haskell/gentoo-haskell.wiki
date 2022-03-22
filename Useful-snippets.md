@@ -12,7 +12,7 @@ CABAL_DISTFILE="${P}-rev${CABAL_HACKAGE_REVISION}.cabal"
 
 SRC_URI="https://hackage.haskell.org/package/${P}/${P}.tar.gz
 	https://hackage.haskell.org/package/${P}/revision/${CABAL_HACKAGE_REVISION}.cabal
-		-> ${CABAL_DISTFILE}.cabal"
+		-> ${CABAL_DISTFILE}"
 
 BDEPEND="app-text/dos2unix"
 
