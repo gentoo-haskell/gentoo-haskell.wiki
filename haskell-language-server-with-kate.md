@@ -81,3 +81,11 @@ Also recommended but not required:
 * https://microsoft.github.io/language-server-protocol/
 * https://haskell-language-server.readthedocs.io/en/latest/index.html
 * https://docs.kde.org/stable5/en/kate/kate/index.html
+
+## IRC Help
+
+Channels on [Libera Chat](https://libera.chat/)
+
+* `#haskell-language-server`
+* `#kate`
+* `#gentoo-haskell`
