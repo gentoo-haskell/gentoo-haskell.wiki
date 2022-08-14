@@ -76,6 +76,8 @@ Also recommended but not required:
 
 3. You can try typing into the main text editor window to test if real-time diagnostics are indeed working
 
+4. Diagnostic messages will also appear under the LSP view (`View > Tool Views > Show LSP`)
+
 # See also
 
 * https://microsoft.github.io/language-server-protocol/
