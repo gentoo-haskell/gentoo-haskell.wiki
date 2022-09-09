@@ -13,7 +13,7 @@ Also recommended but not required:
 
 ## kate
 
-1. Install `kde-apps/kate` with the `lspclient` USE flag enabled
+1. Install `kde-apps/kate`. The `lspclient` USE flag must be enabled for `kde-apps/kate-addons`.
 
 ## haskell-language-server
 
