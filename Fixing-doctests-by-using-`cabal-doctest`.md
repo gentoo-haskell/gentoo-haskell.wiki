@@ -1,4 +1,4 @@
-Sometimes doctests will fail due to ambiguous modules. This stems from `doctest` having no knowledge of the proper environment for the build and pulling in _all_ installed modules.
+Sometimes doctests will fail due to ambiguous modules. This stems from `doctest` having no knowledge of the proper environment for the build and pulling in _all_ installed packages.
 
 Currently, a good workaround is to implement [`cabal-doctest`][1] for the package.
 
