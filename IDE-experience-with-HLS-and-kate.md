@@ -1,4 +1,4 @@
-# `haskell-language-server` with `kate`
+## `haskell-language-server` with `kate`
 
 This article describes how to integrate two wonderful pieces of software in Gentoo Linux for an experience rivaling that of a full-featured IDE:
 
