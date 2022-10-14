@@ -1,3 +1,5 @@
+# `haskell-language-server` with `kate`
+
 This article describes how to integrate two wonderful pieces of software in Gentoo Linux for an experience rivaling that of a full-featured IDE:
 
 * [kate](https://kate-editor.org/)
@@ -9,23 +11,23 @@ Also recommended but not required:
 
 ---
 
-# Installation
+## Installation
 
-## kate
+### kate
 
 1. Install `kde-apps/kate`. The `lspclient` USE flag must be enabled for `kde-apps/kate-addons`.
 
-## haskell-language-server
+### haskell-language-server
 
 1. Install `dev-haskell/haskell-language-server` from the `::haskell` repository. It is recommended to leave use the default USE flags. These plugins can be disabled through the LSP configuration.
 
-## (Optional) hasklig
+### (Optional) hasklig
 
 1. Install `media-fonts/hasklig` from the `::haskell` repository.
 
-# Configuration
+## Configuration
 
-## kate
+### kate
 
 1. Open up the newly installed `kate` executable either from your desktop environment or the command line
 
@@ -78,13 +80,13 @@ Also recommended but not required:
 
 4. Diagnostic messages will also appear under the LSP view (`View > Tool Views > Show LSP`)
 
-# See also
+## See also
 
 * https://microsoft.github.io/language-server-protocol/
 * https://haskell-language-server.readthedocs.io/en/latest/index.html
 * https://docs.kde.org/stable5/en/kate/kate/index.html
 
-## IRC Help
+### IRC Help
 
 Channels on [Libera Chat](https://libera.chat/)
 
