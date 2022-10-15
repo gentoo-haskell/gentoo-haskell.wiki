@@ -51,7 +51,9 @@ Try to have one commit per package that is being modified:
 
 ### Testing
 
-You should also do a bit of testing by trying to build the package on your system and possibly try out different combinations of `USE` flags.
+You should also do a bit of testing by trying to build the package on your system and possibly try out different combinations of `USE` flags. 
+
+_Consider setting up a dedicated build environment_ [1][ajak-systemd-nspawn] [2][systemd-nspwan-btrfs].
 
 It may be a good idea to check if related packages will build with the version bump, or if they need a version bump themselves. In this case, these packages should be tested at a minimum:
 
@@ -134,8 +136,14 @@ profiles/package.mask: Mask `dev-haskell/hmatrix`
 
 ## See also:
 
-*  https://devmanual.gentoo.org/ebuild-maintenance/git
-
+*  https://devmanual.gentoo.org/index.html
 * There is an example PR you can reference:
 
     https://github.com/hololeap/gentoo-haskell/pull/1
+* https://wiki.gentoo.org/wiki/User:Ajak/systemd-nspawn_for_Development_and_Update_Automation
+* https://idle.nprescott.com/2022/systemd-nspawn-and-btrfs.html
+
+[devmanual]: https://devmanual.gentoo.org/index.html
+[example-pr]: https://github.com/hololeap/gentoo-haskell/pull/1
+[ajak-systemd-nspawn]: https://wiki.gentoo.org/wiki/User:Ajak/systemd-nspawn_for_Development_and_Update_Automation
+[systemd-nspwan-btrfs]: https://idle.nprescott.com/2022/systemd-nspawn-and-btrfs.html
