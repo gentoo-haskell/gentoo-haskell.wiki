@@ -39,7 +39,7 @@ This was a real workflow used when adding an `examples` flag to `dev-haskell/bea
    ```
 
    _Note_: When possible, try to keep changes near to content in the cabal file
-   that aren't likely to change. This will help `patch` find the correct
+   that isn't likely to change. This will help `patch` find the correct
    location even if other contents change:
    
    - 
