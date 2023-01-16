@@ -33,7 +33,8 @@ This was a real workflow used when adding an `examples` flag to `dev-haskell/bea
 4. Make changes
 
    ```bash
-   patch -p1 < /var/db/repos/haskell/dev-haskell/beam-automigrate/files/beam-automigrate-0.1.2.0-add-examples-flag.patch
+   patch -p1 < \
+       ${gentoo-haskell}/dev-haskell/beam-automigrate/files/beam-automigrate-0.1.2.0-add-examples-flag.patch
    vi beam-automigrate.cabal
    ```
 
@@ -83,7 +84,8 @@ This was a real workflow used when adding an `examples` flag to `dev-haskell/bea
 6. Export the commit as a patch file
 
    ```bash
-   git format-patch --stdout @~ > /var/db/repos/haskell/dev-haskell/beam-automigrate/files/beam-automigrate-0.1.3.0-add-examples-flag.patch
+   git format-patch --stdout @~ > \
+       ${gentoo-haskell}/dev-haskell/beam-automigrate/files/beam-automigrate-0.1.3.0-add-examples-flag.patch
    ```
 
 7. Use `hackport` to create an ebuild
