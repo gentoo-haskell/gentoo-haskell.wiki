@@ -36,7 +36,7 @@ There are three different installation types that will be described here. Choose
 
 - **Bootstrap**
 
-  - Uses an existing version of `ghc` and `hadrian` already installed to the system
+  - Uses an existing version of `ghc` and `hadrian` already installed to the system to bootstrap `ghc`
   - Does not depend on any prebuilt binaries
   - Will build the new `ghc` (that will be installed to the system) from source
 
