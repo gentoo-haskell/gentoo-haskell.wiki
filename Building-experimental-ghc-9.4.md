@@ -47,7 +47,7 @@ There are three different installation types that will be described here. Choose
 
 ## Normal install
 
-**NOTE: This is currently only supported by `ghc-9.4.5`**
+**NOTE: This is currently only supported by `ghc-9.4.5` on `amd64`**
 
 - Add the following to your configuration files:
 
@@ -87,7 +87,7 @@ There are three different installation types that will be described here. Choose
       >=dev-haskell/text-2.0.1
       ```
 
-- Install `hadrian` and ghc:
+- Install `hadrian` and `ghc`:
 
   ```
   emerge dev-haskell/hadrian dev-lang/ghc
@@ -101,6 +101,8 @@ There are three different installation types that will be described here. Choose
 
 
 ## Binary install
+
+**NOTE: This is currently only supported by `ghc-9.4.5` on `amd64`**
 
 - Add the following to your configuration files:
 
