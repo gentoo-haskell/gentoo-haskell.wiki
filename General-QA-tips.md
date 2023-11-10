@@ -76,64 +76,55 @@ Make sure a package does not try to downgrade any other packages when you try bu
 
 ### Upstream tests
 
-Upstream tests are important to check for consistency in the Gentoo ecosystem. When possible, run these tests before committing. You can enable tests for the entire `gentoo-haskell` repository:
+- Upstream tests are important to check for consistency in the Gentoo ecosystem. When possible, run these tests before committing. You can enable tests for the entire `gentoo-haskell` repository:
 
-- `/etc/portage/env/test`
-  ```
-  FEATURES="${FEATURES} test"
-  ```
-- `/etc/portage/package.env/haskell`
-  ```
-  */*::haskell test
-  ```
-- `/etc/portage/package.use/haskell`
-  ```
-  */*::haskell test
-  ```
+    - `/etc/portage/env/test`
+      ```
+      FEATURES="${FEATURES} test"
+      ```
+    - `/etc/portage/package.env/haskell`
+      ```
+      */*::haskell test
+      ```
 
-If you have a hard time getting tests to build or there are issues such as tests trying to make network calls, you can disable them for a package by adding `RESTRICT="test"`:
+- If you have a hard time getting tests to build or there are issues such as tests trying to make network calls, you can disable them for a package by adding `RESTRICT="test"`:
 
-```bash
-RESTRICT="test" # Add a comment explaining why the test is disabled
-```
+    ```bash
+    RESTRICT="test" # Add a comment explaining why the test is disabled
+    ```
 
-If the test suite fails to build, remove `test-suite` from `CABAL_FEATURES` and any `test? ( ... )` blocks from `DEPEND`/`RDEPEND`.
+- If the test suite fails to build, remove `test-suite` from `CABAL_FEATURES` and any `test? ( ... )` blocks from `DEPEND`/`RDEPEND`:
 
-```bash
-CABAL_FEATURES="lib profile haddock hoogle hscolour" # test-suite"
-```
+    ```bash
+    CABAL_FEATURES="lib profile haddock hoogle hscolour" # test-suite"
+    ```
+    
+    ```bash
+    DEPEND="${RDEPEND}
+    	>=dev-haskell/cabal-3.0.0.0
+    "
+    #	test? (
+    #		>=dev-haskell/base-orphans-0.6
+    #		dev-haskell/hunit
+    #		>=dev-haskell/quickcheck-2.9 <dev-haskell/quickcheck-2.15
+    #		dev-haskell/random
+    #		dev-haskell/tasty
+    #		dev-haskell/tasty-hunit
+    #		dev-haskell/tasty-quickcheck
+    #	)
+    ```
 
-```bash
-DEPEND="${RDEPEND}
-	>=dev-haskell/cabal-3.0.0.0
-"
-#	test? (
-#		>=dev-haskell/base-orphans-0.6
-#		dev-haskell/hunit
-#		>=dev-haskell/quickcheck-2.9 <dev-haskell/quickcheck-2.15
-#		dev-haskell/random
-#		dev-haskell/tasty
-#		dev-haskell/tasty-hunit
-#		dev-haskell/tasty-quickcheck
-#	)
-```
+- If the tests seem to work in general but are causing issues specific to your system (due to extra sandboxing, limited RAM, etc), you can disable them just on your system:
 
-If the tests seem to work in general but are causing issues specific to your system (due to extra sandboxing, limited RAM, etc), you can disable them just on your system:
-
-- `/etc/portage/env/notest`
-  ```
-  FEATURES="${FEATURES} -test"
-  ```
-- `/etc/portage/package.env/haskell`
-  ```
-  # These tests eat up all my RAM!
-  dev-haskell/somepkg notest
-  ```
-- `/etc/portage/package.use/haskell`
-  ```
-  # These tests eat up all my RAM!
-  dev-haskell/somepkg -test
-  ```
+    - `/etc/portage/env/notest`
+      ```
+      FEATURES="${FEATURES} -test"
+      ```
+    - `/etc/portage/package.env/haskell`
+      ```
+      # These tests eat up all my RAM!
+      dev-haskell/somepkg notest
+      ```
 
 (Note that `package.env` needs to use `notest` whereas `package.use` uses `-test`)
 
