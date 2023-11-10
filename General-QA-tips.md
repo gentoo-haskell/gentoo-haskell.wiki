@@ -97,11 +97,26 @@ If you have a hard time getting tests to build or there are issues such as tests
 RESTRICT="test" # Add a comment explaining why the test is disabled
 ```
 
-* ___Note:___ It is preferable to leave `test-suite` in `CABAL_FEATURES` and _only_ add `RESTRICT="test"`:
+If the test suite fails to build, remove `test-suite` from `CABAL_FEATURES` and any `test? ( ... )` blocks from `DEPEND`/`RDEPEND`.
 
-    `RESTRICT="test"` simply skips the `src_test` phase, which means that on systems with `USE="test"` the tests will still be built and test-specific dependencies will still be pulled in, even though the tests are not going to be run.
+```bash
+CABAL_FEATURES="lib profile haddock hoogle hscolour" # test-suite"
+```
 
-    However, if the test gets fixed and can be re-enabled, the adding back in of test dependencies will [likely require the reverse-dependency tree to be rebuilt](https://github.com/gentoo-haskell/gentoo-haskell/wiki/Why-do-we-need-haskell-updater%3F). Simply using `RESTRICT="test"` will not change the dependencies for those with `USE="test"` enabled.
+```bash
+DEPEND="${RDEPEND}
+	>=dev-haskell/cabal-3.0.0.0
+"
+#	test? (
+#		>=dev-haskell/base-orphans-0.6
+#		dev-haskell/hunit
+#		>=dev-haskell/quickcheck-2.9 <dev-haskell/quickcheck-2.15
+#		dev-haskell/random
+#		dev-haskell/tasty
+#		dev-haskell/tasty-hunit
+#		dev-haskell/tasty-quickcheck
+#	)
+```
 
 If the tests seem to work in general but are causing issues specific to your system (due to extra sandboxing, limited RAM, etc), you can disable them just on your system:
 
