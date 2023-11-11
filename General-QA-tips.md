@@ -146,9 +146,6 @@ profiles/package.mask: Mask `dev-haskell/hmatrix`
 * There is an example PR you can reference:
 
     https://github.com/hololeap/gentoo-haskell/pull/1
-* https://wiki.gentoo.org/wiki/User:Ajak/systemd-nspawn_for_Development_and_Update_Automation
-* https://idle.nprescott.com/2022/systemd-nspawn-and-btrfs.html
-* https://wiki.gentoo.org/wiki/Reflink-based_snapshots_for_fun_and_profit
 
 [devmanual]: https://devmanual.gentoo.org/index.html
 [example-pr]: https://github.com/hololeap/gentoo-haskell/pull/1
