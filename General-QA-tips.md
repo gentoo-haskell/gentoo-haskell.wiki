@@ -1,7 +1,9 @@
 
 ## General QA tips
 
-___Assume you are looking to bump___ __`dev-haskell/hmatrix`:__
+### Context:
+
+_Assume you are trying to apply a version bump for `dev-haskell/hmatrix`_
 
 ---
 
@@ -45,7 +47,7 @@ Try to have one commit per package that is being modified:
 
 - Make sure `hackport` is up-to-date and consider using the live `-9999` version
 - Make sure the package list used by `hackport` is fresh by running `hackport update` periodically
-- Update the ebuild with `hackport merge ${pkgname}` to pull in any upstream changes. You can use e.g. `git difftool --staged` to compare changes if your ebuild gets overwritten.
+- Update the ebuild with `hackport merge ${pkgname}` to pull in any upstream changes. You can use e.g. `git difftool` to locate changes if your ebuild gets overwritten.
 
 ---
 
@@ -70,7 +72,6 @@ You can also [check for reverse dependencies](https://github.com/gentoo-haskell/
 
 
 Make sure a package does not try to downgrade any other packages when you try building it.
-
 
 ---
 
