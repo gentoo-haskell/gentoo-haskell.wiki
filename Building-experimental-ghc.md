@@ -1,0 +1,105 @@
+## Preparation
+
+Newer versions of GHC are masked until they are deemed stable. There are files in the `scripts/package.unmask/` directory which provide a convenient way to unmask a GHC branch and any related packages. For instance, to unmask `ghc-9.10`:
+
+
+```console
+# ln -svf /var/db/repos/haskell/scripts/package.unmask/ghc-9.10 /etc/portage/package.unmask/ghc-9.10
+```
+
+## Choose an installation type
+
+There are three different installation types that will be described here. Choose one and read its section before continuing.
+
+- **Normal**
+  
+  - Uses prebuilt binaries (either sourced from upstream or compiled by the developers) to bootstrap `ghc`
+  - Does not require an existing version of `ghc` or `hadrian` on the system
+  - Will build the new `ghc` (that will be installed to the system) from source
+
+- **Bootstrap**
+
+  - Uses an existing version of `ghc` and `hadrian` already installed to the system to bootstrap `ghc`
+  - Does not depend on any prebuilt binaries
+  - Will build the new `ghc` (that will be installed to the system) from source
+
+- **Binary**
+  - Uses prebuilt binaries (compiled by the developers) to bootstrap `ghc`
+  - Does not require an existing version of `ghc` or `hadrian` on the system
+  - Installs the binary `ghc` directly, which means _it does not have to compile_
+
+## Normal install
+
+**NOTE: This is currently only supported on `amd64` (and not at all on `ghc-9.10`)**
+
+- Add the following to your configuration files:
+
+  - `/etc/portage/package.use/haskell`
+
+    ```
+    dev-lang/ghc -ghcbootstrap -binary
+    ```
+
+- Install `ghc` with:
+
+  ```
+  emerge dev-lang/ghc
+  ```
+
+## Bootstrap install
+
+- Temporarily remove your ghc-related symlink from `/etc/portage/package.unmask/`:
+
+  ```console
+  $ rm /etc/portage/package.unmask/ghc-9.10
+  ```
+
+- Unmask your desired version of hadrian:
+
+  ```console
+  $ echo '=dev-haskell/hadrian-9.10*' >> /etc/portage/package.unmask/ghc-9.10
+  ```
+
+- Install `hadrian` and `alex`:
+
+  ```console
+  $ emerge dev-haskell/hadrian dev-haskell/alex
+  ```
+
+- Add the following to your configuration files:
+
+  - `/etc/portage/package.use/haskell`
+
+    ```
+    dev-lang/ghc ghcbootstrap -binary
+    ```
+
+- Add your ghc symlink back into `/etc/portage/package.unmask/`:
+
+  ```console
+  $ ln -svf /var/db/repos/haskell/scripts/package.unmask/ghc-9.10 /etc/portage/package.unmask/ghc-9.10
+  ```
+
+- Install the new version of `ghc`:
+
+  ```console
+  $ emerge -a dev-lang/ghc
+  ```
+
+## Binary install
+
+**NOTE: This is currently not supported on any existing configurations for `>=ghc-9.4`**
+
+- Add the following to your configuration files:
+
+  - `/etc/portage/package.use/haskell`
+
+    ```
+    dev-lang/ghc -ghcbootstrap binary
+    ```
+
+- Install `ghc` with:
+
+  ```
+  emerge dev-lang/ghc
+  ```
