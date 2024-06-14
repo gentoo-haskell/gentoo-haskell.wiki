@@ -118,7 +118,7 @@ The [`hackport`](https://github.com/gentoo-haskell/hackport#readme) utility supp
 
 1. Run `hackport update` to get the latest Hackage repository info
 2. Run `hackport merge PACKAGE` to get the latest version/revision of a package
-3. Check to make sure that anything that was manually added to the previous ebuild is kept intact (with a few exceptions, such as `CABAL_CHDEPS` definitions and version-specific patches).
+3. Check to make sure that anything that was manually added to the previous ebuild is kept intact (with a few exceptions, such as `CABAL_CHDEPS` definitions which may not be valid after the new Hackage revision is applied).
 4. Use a [revision bump](https://devmanual.gentoo.org/general-concepts/ebuild-revisions/index.html) if the `RDEPEND` has changed.
 
 You will see a new revision in the generated ebuild:
