@@ -1,4 +1,4 @@
-Last updated: (2023-11-19)
+Last updated: (2024-08-31)
 
 This is the complete list of packages which will be kept and maintained in `::gentoo` (including all of their dependencies):
 
