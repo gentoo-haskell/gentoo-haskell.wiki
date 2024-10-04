@@ -48,12 +48,6 @@ There are three different installation types that will be described here. Choose
 
 ## Bootstrap install
 
-- Temporarily remove your ghc-related symlink from `/etc/portage/package.unmask/`:
-
-  ```console
-  $ rm /etc/portage/package.unmask/ghc-9.10
-  ```
-
 - Unmask your desired version of hadrian:
 
   ```console
@@ -74,7 +68,13 @@ There are three different installation types that will be described here. Choose
     dev-lang/ghc ghcbootstrap -binary
     ```
 
-- Add your ghc symlink back into `/etc/portage/package.unmask/`:
+- Remove any other ghc-related symlinks from `/etc/portage/package.unmask/`:
+
+  ```console
+  $ rm /etc/portage/package.unmask/ghc-9.4
+  ```
+
+- Add your desired ghc symlink into `/etc/portage/package.unmask/`:
 
   ```console
   $ ln -svf /var/db/repos/haskell/scripts/package.unmask/ghc-9.10 /etc/portage/package.unmask/ghc-9.10
