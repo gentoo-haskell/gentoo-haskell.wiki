@@ -51,7 +51,7 @@ There are three different installation types that will be described here. Choose
 - Unmask your desired version of hadrian:
 
   ```console
-  $ echo '=dev-haskell/hadrian-9.10*' >> /etc/portage/package.unmask/ghc-9.10
+  $ echo '=dev-haskell/hadrian-9.10*' >> /etc/portage/package.unmask/hadrian-9.10
   ```
 
 - Install `hadrian` and `alex`:
