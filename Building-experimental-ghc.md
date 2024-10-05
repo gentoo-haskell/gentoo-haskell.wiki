@@ -71,7 +71,7 @@ There are three different installation types that will be described here. Choose
 - Remove any other ghc-related symlinks from `/etc/portage/package.unmask/`:
 
   ```console
-  $ rm /etc/portage/package.unmask/ghc-9.4
+  $ rm /etc/portage/package.unmask/ghc-9.8
   ```
 
 - Add your desired ghc symlink into `/etc/portage/package.unmask/`:
