@@ -30,7 +30,7 @@ There are three different installation types that will be described here. Choose
 
 ## Normal install
 
-**NOTE: This is currently only supported on `amd64` (and not at all on `ghc-9.10`)**
+**NOTE: This is currently only supported on `amd64`**
 
 - Add the following to your configuration files:
 
@@ -40,10 +40,16 @@ There are three different installation types that will be described here. Choose
     dev-lang/ghc -ghcbootstrap -binary
     ```
 
+- Add your desired ghc symlink into `/etc/portage/package.unmask/`:
+
+  ```console
+  $ ln -svf /var/db/repos/haskell/scripts/package.unmask/ghc-9.8 /etc/portage/package.unmask/ghc-9.8
+  ```
+
 - Install `ghc` with:
 
   ```
-  emerge dev-lang/ghc
+  emerge -a dev-lang/ghc
   ```
 
 ## Bootstrap install
