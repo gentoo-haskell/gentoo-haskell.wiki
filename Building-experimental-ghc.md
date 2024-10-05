@@ -48,6 +48,8 @@ There are three different installation types that will be described here. Choose
 
 ## Bootstrap install
 
+- Complete a normal install of a previous version of GHC. You should try to use the latest release from the previous major version branch (for instance, install `ghc-9.8.2` normally before attempting to bootstrap `ghc-9.10.1`)
+
 - Unmask your desired version of hadrian:
 
   ```console
