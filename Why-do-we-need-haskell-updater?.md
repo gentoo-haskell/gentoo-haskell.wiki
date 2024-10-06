@@ -11,4 +11,6 @@ until emerge -DUu --complete-graph @world; do
 done
 ```
 
+*Note:* The newest commits to `haskell-updater-9999` introduce the `--world` and `--world-full` arguments, which behave similarly to the loop outlined above. However, they offer advantages over hand-rolling your own loop, including better detection of edge cases and more concise syntax.
+
 Better solutions are being considered but it is a difficult problem.
