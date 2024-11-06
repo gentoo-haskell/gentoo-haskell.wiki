@@ -88,10 +88,10 @@ There are three different installation types that will be described here. Choose
   $ ln -svf /var/db/repos/haskell/scripts/package.unmask/ghc-9.10 /etc/portage/package.unmask/ghc-9.10
   ```
 
-- Install the new version of `ghc`:
+- Install the new version of `ghc` and rebuild all Haskell packages with `haskell-updater`:
 
   ```console
-  $ emerge -a dev-lang/ghc
+  $ emerge --oneshot --nodeps --ask dev-lang/ghc app-admin/haskell-updater && haskell-updater
   ```
 
 ## Binary install
