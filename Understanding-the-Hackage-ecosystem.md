@@ -50,6 +50,7 @@ Currently, the libraries that are linked to GHC's main library (and therefore ca
 
 There are a few other libraries that are bundled with GHC, but are only used during the build process. In theory, these libraries should be able to be upgraded, and therefore there are Gentoo packages available for them. (There are some technical issues surrounding this, however. See [#1464](https://github.com/gentoo-haskell/gentoo-haskell/issues/1464) for more info.) These packages are:
 
+- `cabal-syntax` (since ghc-9.4)
 - `cabal`
 - `haskeline`
 - `parsec`
