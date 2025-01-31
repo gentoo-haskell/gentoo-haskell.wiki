@@ -35,8 +35,6 @@ Currently, the libraries that are linked to GHC's main library (and therefore ca
 - `ghc-heap`
 - `ghc-internal` (`>=ghc-9.10`)
 - `ghc-prim`
-- `ghc-platform` (`>=ghc-9.10`)
-- `ghc-toolchain` (`>=ghc-9.10`)
 - `ghci`
 - `hpc`
 - `integer-gmp`
@@ -52,6 +50,19 @@ Currently, the libraries that are linked to GHC's main library (and therefore ca
 - `time`
 - `transformers`
 - `unix`
+
+Other libraries that come bundled with GHC but are not linked to GHC's main library:
+
+- `Cabal-syntax` (`>=ghc-9.4`)
+- `Cabal`
+- `ghc-platform` (`>=ghc-9.10`)
+- `ghc-toolchain` (`>=ghc-9.10`)
+- `haddock-api`
+- `haddock-library`
+- `haskeline`
+- `parsec`
+- `text`
+- `xhtml`
 
 ## Build-time-only GHC dependencies
 
