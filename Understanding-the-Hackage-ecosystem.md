@@ -57,8 +57,8 @@ Other libraries that come bundled with GHC but are not linked to GHC's main libr
 - `Cabal`
 - `ghc-platform` (`>=ghc-9.10`)
 - `ghc-toolchain` (`>=ghc-9.10`)
-- `haddock-api`
-- `haddock-library`
+- `haddock-api` (`>=ghc-9.12`)
+- `haddock-library` (`>=ghc-9.12`)
 - `haskeline`
 - `parsec`
 - `text`
