@@ -25,20 +25,27 @@ Currently, the libraries that are linked to GHC's main library (and therefore ca
 - `deepseq`
 - `directory`
 - `exceptions`
+- `file-io` (`>=ghc-9.12`)
 - `filepath`
 - `ghc-bignum`
 - `ghc-boot`
 - `ghc-boot-th`
 - `ghc-compact`
+- `ghc-experimental` (`>=ghc-9.10`)
 - `ghc-heap`
+- `ghc-internal` (`>=ghc-9.10`)
 - `ghc-prim`
+- `ghc-platform` (`>=ghc-9.10`)
+- `ghc-toolchain` (`>=ghc-9.10`)
 - `ghci`
 - `hpc`
 - `integer-gmp`
 - `mtl`
+- `os-string` (`>=ghc-9.10`)
 - `pretty`
 - `process`
 - `rts`
+- `semaphore-compat` (`>=ghc-9.8`)
 - `stm`
 - `template-haskell`
 - `terminfo`
